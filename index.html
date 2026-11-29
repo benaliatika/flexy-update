@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#073b32">
+<title>جقليل فون - DJAKLIL PHONE</title>
+<style>
+:root{--g:#073b32;--g2:#0b6b55;--gold:#e3bd68;--bg:#f3f7f5;--ink:#17332d;--muted:#71827c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,Tahoma,sans-serif;color:var(--ink)}
+header{background:linear-gradient(140deg,#052e28,#0b6b55);color:#fff;padding:23px 18px 27px;border-radius:0 0 27px 27px}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:59px;height:59px;border:2px solid var(--gold);border-radius:18px;background:#125d4b;display:grid;place-items:center;font-size:27px}
+h1{font-size:22px;margin:0 0 5px}.brand p{margin:0;color:#d9e9e2;font-size:12px;letter-spacing:1.2px}
+.welcome{font-size:19px;font-weight:bold;margin-top:24px}.sub{font-size:13px;color:#d7e8e0;margin-top:7px}
+main{max-width:760px;margin:auto;padding:18px}
+h2{font-size:17px;margin:22px 2px 13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{min-height:110px;background:#fff;border:1px solid #e5eee9;border-radius:17px;padding:14px 8px;text-align:center;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;box-shadow:0 4px 14px #153e300b}
+.ico{width:43px;height:43px;border-radius:14px;background:#e9f5ef;display:grid;place-items:center;font-size:22px}
+.tile b{font-size:13px}.tile small{font-size:10px;color:var(--muted)}
+.home{display:block;margin:21px 0 10px;padding:16px;text-align:center;background:linear-gradient(135deg,#0b765c,#073b32);color:#fff;border-radius:16px;text-decoration:none;font-weight:bold}
+footer{text-align:center;color:#84918c;font-size:11px;line-height:1.8;padding:17px 8px 28px}
+.ad-banner{position:relative;display:flex;align-items:center;gap:12px;min-height:88px;margin:0 0 19px;padding:12px;overflow:hidden;border:1px solid #e3bd68;border-radius:17px;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:linear-gradient(120deg,#fffdf7,#fff3d9);box-shadow:0 5px 16px #153e3010}
+.ad-banner:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:#d7a943}
+.ad-media{width:66px;height:62px;flex:0 0 66px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:#f4e5bf;color:#805b16;font-size:27px}
+.ad-media img{width:100%;height:100%;object-fit:cover;display:block}
+.ad-banner.image-only{display:block;min-height:0;padding:5px;background:#fff}.ad-banner.image-only:before{display:none}
+.ad-banner.image-only .ad-media{width:100%;height:150px;display:block;background:transparent;border-radius:12px}
+.ad-banner.image-only .ad-media img{width:100%;height:100%;object-fit:contain;border-radius:10px}
+.ad-banner.image-only .ad-copy,.ad-banner.image-only .ad-count{display:none}
+.ad-copy{min-width:0;flex:1}.ad-kicker{font-size:10px;font-weight:bold;color:#9b742b;margin-bottom:5px}
+.ad-title{font-size:14px;font-weight:bold;color:#604514;line-height:1.45}.ad-text{font-size:11px;color:#796744;line-height:1.55;margin-top:3px}
+.ad-count{font-size:10px;color:#9a865f;white-space:nowrap;align-self:flex-end;padding-bottom:2px}
+.ad-dots{display:flex;gap:4px;justify-content:center;margin-top:-11px;margin-bottom:17px}
+.ad-dot{width:5px;height:5px;border-radius:50%;background:#d9d2c2}.ad-dot.active{width:15px;border-radius:8px;background:#b58a37}
+.ad-hint{text-align:center;font-size:10px;color:#9a865f;margin:-12px 0 17px}
+.ad-banner.ad-changing .ad-media,.ad-banner.ad-changing .ad-copy{animation:adFade .35s ease}
+.admin-panel{display:none;background:#fff;border:1px solid #dce9e2;border-radius:18px;padding:15px;margin:0 0 20px;box-shadow:0 8px 24px #153e3010}
+.admin-panel.open{display:block}.admin-panel h3{margin:0 0 12px;color:var(--g);font-size:17px}
+.admin-panel label{display:block;font-size:12px;font-weight:bold;margin:10px 0 5px}
+.admin-panel input,.admin-panel textarea{width:100%;padding:11px;border:1px solid #d7e4dc;border-radius:10px;font:14px Arial;outline-color:#0b765c}
+.admin-panel textarea{min-height:65px;resize:vertical}.admin-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.admin-btn{border:0;border-radius:10px;padding:11px 14px;background:#0b765c;color:white;font-weight:bold;font-size:13px}
+.admin-btn.secondary{background:#eaf2ed;color:#174b3d}.admin-btn.danger{background:#a83232}
+.admin-list{display:grid;gap:8px;margin-top:14px}.admin-item{display:flex;align-items:center;gap:8px;padding:9px;background:#f5f8f6;border-radius:10px;font-size:12px}
+.admin-item span{flex:1;min-width:0;overflow-wrap:anywhere}.admin-note{font-size:11px;color:#71827c;line-height:1.7;margin-top:10px}
+.admin-file{font-size:12px}
+@keyframes adFade{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.floating-refresh{position:fixed;bottom:22px;left:20px;width:58px;height:58px;border:2px solid #e3bd68;border-radius:50%;background:linear-gradient(145deg,#0b765c,#073b32);color:#e3bd68;font-size:32px;font-weight:bold;display:grid;place-items:center;box-shadow:0 5px 18px #073b3250;z-index:99999;cursor:pointer}
+.floating-refresh:active{transform:scale(.90)}
+#appShell{display:none}
+#offlineScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(145deg,#052e28,#0b6b55);color:white;text-align:center}
+.offline-card{max-width:410px;width:100%;background:#fff;color:#17332d;border-radius:24px;padding:20px 16px;box-shadow:0 12px 35px #0003}
+.offline-icon{font-size:34px;margin-bottom:4px}
+.offline-card h2{margin:4px 0 6px;color:#073b32;font-size:19px}
+.offline-card p{font-size:13px;line-height:1.6;color:#65766f;margin:0 0 10px}
+.offline-card button.retry-btn{border:0;border-radius:12px;padding:12px 22px;background:#0b765c;color:white;font-weight:bold;font-size:14px;cursor:pointer}
+#networkStatus{font-size:12px;color:#9a742d;margin-top:9px;min-height:18px}
+
+/* تنسيق لعبة مغامرة العملات (شبيهة ماريو) */
+.game-box{margin:12px 0 14px;padding:10px;background:#07241e;border:2px solid #e3bd68;border-radius:16px;color:#fff}
+.game-hud{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:bold;color:#e3bd68;margin-bottom:8px;padding:0 4px}
+#marioCanvas{display:block;width:100%;height:230px;background:linear-gradient(180deg,#5ec8f8 0%,#b8ecff 78%,#3ba651 78%,#247033 100%);border-radius:11px;touch-action:none;cursor:pointer}
+.jump-btn{width:100%;margin-top:9px;padding:11px;border:0;border-radius:11px;background:linear-gradient(135deg,#f5b727,#d98a16);color:#2b1900;font-weight:bold;font-size:15px;box-shadow:0 4px 0 #9e6108;cursor:pointer;user-select:none;-webkit-user-select:none}
+.jump-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #9e6108}
+.game-tip{font-size:11px;color:#b8d4ca;margin-top:7px}
+
+#loginBox{display:none;background:#f4f8f5;border:1px solid #dce9e2;border-radius:14px;padding:12px;margin:10px 0}
+#loginBox input{width:100%;padding:11px;border:1px solid #d7e4dc;border-radius:9px;margin:5px 0;font:14px Arial}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:360px){.ad-banner{gap:8px;padding:10px}.ad-media{width:54px;height:54px;flex-basis:54px}.ad-title{font-size:12px}}
+</style>
+</head>
+<body>
+<div id="offlineScreen">
+ <div class="offline-card">
+  <div class="offline-icon">📡</div>
+  <h2>فريق جقليل فون يعتذر منكم</h2>
+  <p>أنت غير متصل بالإنترنت حالياً. اجمع أكبر عدد من العملات الذهبية ريثما يعود الاتصال!</p>
+
+  <div class="game-box">
+   <div class="game-hud">
+    <span>العملات: <b id="gameCoins">0</b> 🪙</span>
+    <span>النقاط: <b id="gameScore">0</b></span>
+    <span>الأعلى: <b id="gameBest">0</b> 🏆</span>
+   </div>
+   <canvas id="marioCanvas" width="360" height="230"></canvas>
+   <button type="button" class="jump-btn" id="jumpActionBtn">⬆️ اقفز (اضغط مرتين للقفزة العالية)</button>
+   <div class="game-tip">اقفز فوق الحواجز واجمع العملات فوق المنصات!</div>
+  </div>
+
+  <button id="retryConnection" class="retry-btn" type="button">إعادة المحاولة</button>
+  <div id="networkStatus">جارٍ التحقق من الاتصال...</div>
+ </div>
+</div>
+
+<div id="appShell">
+<header>
+ <div class="brand"><div class="logo" id="adminSecret" title="جقليل فون">📱</div><div><h1>جقليل فون</h1><p>DJAKLIL PHONE</p></div></div>
+ <div class="welcome">مرحباً بك 👋</div><div class="sub">لوحة خدماتك — اختر القسم الذي تريد فتحه</div>
+</header>
+<main>
+<section class="admin-panel" id="adminPanel" aria-label="إدارة الإعلانات">
+ <h3>⚙️ إدارة إعلانات جقليل فون</h3>
+ <div class="admin-note">أنت مسجل دخولك كمدير. الإعلانات والصور تُحفظ على الإنترنت وتظهر لجميع الزبائن.</div>
+ <div id="loginBox">
+  <label for="adminEmail">البريد الإلكتروني للمدير</label><input id="adminEmail" type="email" autocomplete="username" placeholder="البريد الإلكتروني">
+  <label for="adminPassword">كلمة المرور</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور">
+  <div class="admin-row"><button class="admin-btn" id="loginBtn" type="button">تسجيل الدخول</button><button class="admin-btn secondary" id="cancelLoginBtn" type="button">إلغاء</button></div>
+ </div>
+ <div id="adminTools" style="display:none">
+  <label for="adTitleInput">عنوان الإعلان (اختياري)</label><input id="adTitleInput" maxlength="90" placeholder="مثال: الفليكسي متوفر الآن">
+  <label for="adTextInput">نص الإعلان (اختياري)</label><textarea id="adTextInput" maxlength="300" placeholder="اكتب تفاصيل الإعلان هنا"></textarea>
+  <label for="adIconInput">رمز تعبيري عند عدم وجود صورة</label><input id="adIconInput" maxlength="8" value="📢" placeholder="📢">
+  <label for="adImageInput">صورة من الهاتف (اختياري)</label><input class="admin-file" id="adImageInput" type="file" accept="image/*">
+  <div id="imageUploadStatus" class="admin-note">لم يتم اختيار صورة بعد.</div>
+  <img id="imagePreview" alt="معاينة الصورة" style="display:none;max-width:100%;max-height:150px;object-fit:contain;border-radius:10px;margin-top:8px;border:1px solid #d7e4dc">
+  <label for="adLinkInput">رابط عند الضغط على الإعلان (اختياري)</label><input id="adLinkInput" type="url" placeholder="https://...">
+  <div class="admin-row"><button class="admin-btn" id="saveAdBtn" type="button">حفظ الإعلان</button><button class="admin-btn secondary" id="clearAdBtn" type="button">تفريغ الحقول</button></div>
+  <div class="admin-list" id="adminAdList"></div>
+  <div class="admin-row"><button class="admin-btn danger" id="logoutBtn" type="button">تسجيل الخروج من الإدارة</button><button class="admin-btn secondary" id="closeAdminBtn" type="button">إغلاق لوحة الإدارة</button></div>
+ </div>
+ <div class="admin-note">مدة عرض كل إعلان 9 ثوانٍ. الصور تُضغط قبل حفظها داخل قاعدة البيانات.</div>
+</section>
+
+<section aria-label="إعلانات وتنبيهات جقليل فون">
+ <div class="ad-banner" id="adBanner">
+  <div class="ad-media" id="adMedia" aria-hidden="true">📢</div>
+  <div class="ad-copy" id="adCopy" aria-live="polite"><div class="ad-kicker">إعلان وتنبيه من جقليل فون</div><div class="ad-title" id="adTitle">جارٍ تحميل الإعلانات...</div><div class="ad-text" id="adText">يرجى الانتظار</div></div>
+  <div class="ad-count" id="adCount">0 / 0</div>
+ </div>
+ <div class="ad-dots" id="adDots" aria-hidden="true"></div>
+ <div class="ad-hint">اسحب الصورة يميناً أو يساراً للتنقل بين الإعلانات • اضغط مطولاً لإيقاف التبديل وقراءة الإعلان</div>
+</section>
+
+<h2>خدمات التعبئة والبطاقات</h2>
+<section class="grid">
+<a class="tile" href="https://kmttelecom.com/wholesaler/flexy"><span class="ico">📲</span><b>فليكسي</b><small>التعبئة العادية</small></a>
+<a class="tile" href="https://kmttelecom.com/wholesaler/flexyBulk"><span class="ico">📦</span><b>فليكسي بالجملة</b><small>تعبئة بالجملة</small></a>
+<a class="tile" href="https://kmttelecom.com/wholesaler/idoom"><span class="ico">🌐</span><b>تعبئة إيدوم</b><small>خدمات إيدوم</small></a>
+<a class="tile" href="https://kmttelecom.com/wholesaler/vouchers"><span class="ico">🎫</span><b>البطاقات</b><small>بطاقات التعبئة</small></a>
+<a class="tile" href="https://kmttelecom.com/wholesaler/vouchersOrders"><span class="ico">🧾</span><b>طلبات البطاقات</b><small>متابعة الطلبات</small></a>
+</section>
+<h2>المتابعة والحسابات</h2>
+<section class="grid">
+<a class="tile" href="https://kmttelecom.com/wholesaler/transactions"><span class="ico">📋</span><b>كل العمليات</b><small>سجل المعاملات</small></a>
+<a class="tile" href="https://kmttelecom.com/wholesaler/consumption"><span class="ico">📊</span><b>الاستهلاك</b><small>متابعة الاستهلاك</small></a>
+<a class="tile" href="https://kmttelecom.com/wholesaler/accounts"><span class="ico">👥</span><b>زبائني</b><small>حسابات الزبائن</small></a>
+<a class="tile" href="https://kmttelecom.com/wholesaler/sendedTransfers"><span class="ico">↗️</span><b>تحويلات صادرة</b><small>التحويلات المرسلة</small></a>
+<a class="tile" href="https://kmttelecom.com/wholesaler/receivedTransfers"><span class="ico">↙️</span><b>تحويلات واردة</b><small>تشمل تحويل الأرباح والشحن الذاتي</small></a>
+<a class="tile" href="https://kmttelecom.com/wholesaler/usersProductsPrice"><span class="ico">📈</span><b>نسبة الأرباح</b><small>أسعار ونسب المنتجات</small></a>
+<a class="tile" href="https://kmttelecom.com/wholesaler/profile"><span class="ico">👤</span><b>حسابي</b><small>الملف الشخصي</small></a>
+</section>
+<a class="home" href="tel:0661813662" style="background:linear-gradient(135deg,#087f5b,#07543f);margin-top:18px">☎️ اتصال بوكيل جقليل<br><small style="font-weight:normal">0661813662</small></a>
+<footer>واجهة <b>جقليل فون</b> — DJAKLIL PHONE<br>روابط الأقسام مبنية على المسارات التي زودتني بها</footer>
+</main>
+<button class="floating-refresh" id="refreshButton" title="تحديث الصفحة" aria-label="تحديث الصفحة">⟳</button>
+</div>
+
+<script>
+// محرك لعبة مغامرة العملات (بأسلوب ماريو - يعمل بدون إنترنت بالكامل)
+(function(){
+ const canvas=document.getElementById("marioCanvas");
+ if(!canvas)return;
+ const ctx=canvas.getContext("2d");
+ const coinsEl=document.getElementById("gameCoins");
+ const scoreEl=document.getElementById("gameScore");
+ const bestEl=document.getElementById("gameBest");
+ const jumpBtn=document.getElementById("jumpActionBtn");
+
+ let best=Number(localStorage.getItem("djaklil_mario_best")||0);
+ bestEl.textContent=best;
+
+ const GROUND_Y=182;
+ let running=false,gameOver=false,animId=null;
+ let coins=0,score=0,frame=0,speed=3.4;
+
+ const hero={x:56,y:GROUND_Y-32,w:24,h:32,vy:0,jumps:0};
+ let obstacles=[];
+ let platforms=[];
+ let coinList=[];
+ const clouds=[{x:60,y:34,s:1},{x:210,y:24,s:0.8},{x:320,y:45,s:1.1}];
+
+ function resetGame(){
+  coins=0;score=0;frame=0;speed=3.4;gameOver=false;
+  hero.y=GROUND_Y-hero.h;hero.vy=0;hero.jumps=0;
+  obstacles=[];platforms=[];coinList=[];
+  coinsEl.textContent="0";
+  scoreEl.textContent="0";
+  spawnWave(canvas.width+20);
+ }
+
+ function triggerJump(){
+  if(gameOver){resetGame();return;}
+  if(hero.jumps<2){
+   hero.vy=hero.jumps===0?-10.2:-9.0;
+   hero.jumps++;
+  }
+ }
+
+ canvas.addEventListener("pointerdown",e=>{e.preventDefault();triggerJump();});
+ jumpBtn.addEventListener("pointerdown",e=>{e.preventDefault();triggerJump();});
+ window.addEventListener("keydown",e=>{
+  if(!running)return;
+  if(e.key===" "||e.key==="ArrowUp"||e.key==="w"||e.key==="W"){e.preventDefault();triggerJump();}
+ });
+
+ function spawnWave(startX){
+  const pattern=Math.floor(Math.random()*3);
+  if(pattern===0){
+   // أنبوب أخضر + قوس من العملات فوقه
+   obstacles.push({x:startX,y:GROUND_Y-30,w:26,h:30,type:"pipe"});
+   for(let i=0;i<3;i++){
+    coinList.push({x:startX-14+i*24,y:GROUND_Y-68-(i===1?16:0),r:8,taken:false});
+   }
+  }else if(pattern===1){
+   // منصة طوب مرتفعة وعليها عملات
+   const pw=78;
+   platforms.push({x:startX,y:GROUND_Y-58,w:pw,h:14});
+   for(let i=0;i<3;i++){
+    coinList.push({x:startX+15+i*24,y:GROUND_Y-78,r:8,taken:false});
+   }
+   if(Math.random()>0.45){
+    obstacles.push({x:startX+26,y:GROUND_Y-22,w:22,h:22,type:"enemy"});
+   }
+  }else{
+   // حاجز مزدوج + صف عملات
+   obstacles.push({x:startX,y:GROUND_Y-24,w:22,h:24,type:"enemy"});
+   obstacles.push({x:startX+95,y:GROUND_Y-32,w:26,h:32,type:"pipe"});
+   coinList.push({x:startX+48,y:GROUND_Y-55,r:8,taken:false});
+   coinList.push({x:startX+108,y:GROUND_Y-72,r:8,taken:false});
+  }
+ }
+
+ function drawHero(){
+  const x=hero.x,y=hero.y;
+  const step=Math.floor(frame/6)%2;
+  // قبعة حمراء بأسلوب ماريو
+  ctx.fillStyle="#d62828";
+  ctx.fillRect(x+3,y,18,6);
+  ctx.fillRect(x+3,y+4,22,3);
+  // الوجه
+  ctx.fillStyle="#ffcdb2";
+  ctx.fillRect(x+5,y+7,14,9);
+  // العين والشارب
+  ctx.fillStyle="#1d1d1d";
+  ctx.fillRect(x+15,y+9,2,3);
+  ctx.fillRect(x+13,y+13,6,2);
+  // القميص الأحمر واللباس الأزرق
+  ctx.fillStyle="#d62828";
+  ctx.fillRect(x+4,y+16,16,8);
+  ctx.fillStyle="#1d4ed8";
+  ctx.fillRect(x+6,y+18,12,8);
+  // الأرجل المتحركة
+  ctx.fillStyle="#5c3a21";
+  if(hero.jumps>0){
+   ctx.fillRect(x+4,y+26,7,6);
+   ctx.fillRect(x+14,y+24,7,6);
+  }else if(step===0){
+   ctx.fillRect(x+4,y+26,6,6);
+   ctx.fillRect(x+14,y+26,6,6);
+  }else{
+   ctx.fillRect(x+7,y+26,6,6);
+   ctx.fillRect(x+11,y+26,6,6);
+  }
+ }
+
+ function drawPipe(o){
+  ctx.fillStyle="#1b8a3a";
+  ctx.fillRect(o.x+2,o.y+8,o.w-4,o.h-8);
+  ctx.fillStyle="#28b84f";
+  ctx.fillRect(o.x,o.y,o.w,9);
+  ctx.strokeStyle="#0f5422";
+  ctx.lineWidth=1.5;
+  ctx.strokeRect(o.x,o.y,o.w,9);
+  ctx.strokeRect(o.x+2,o.y+8,o.w-4,o.h-8);
+ }
+
+ function drawEnemy(o){
+  // كائن بني صغير يمشي على الأرض
+  ctx.fillStyle="#8d4925";
+  ctx.beginPath();
+  ctx.arc(o.x+o.w/2,o.y+10,11,Math.PI,0);
+  ctx.fill();
+  ctx.fillRect(o.x+2,o.y+10,o.w-4,6);
+  ctx.fillStyle="#f4d5b8";
+  ctx.fillRect(o.x+6,o.y+16,10,6);
+  ctx.fillStyle="#000";
+  ctx.fillRect(o.x+7,o.y+8,2,4);
+  ctx.fillRect(o.x+13,o.y+8,2,4);
+ }
+
+ function drawPlatform(p){
+  ctx.fillStyle="#c85a17";
+  ctx.fillRect(p.x,p.y,p.w,p.h);
+  ctx.strokeStyle="#5e2605";
+  ctx.lineWidth=1.5;
+  ctx.strokeRect(p.x,p.y,p.w,p.h);
+  for(let bx=p.x+16;bx<p.x+p.w;bx+=16){
+   ctx.beginPath();ctx.moveTo(bx,p.y);ctx.lineTo(bx,p.y+p.h);ctx.stroke();
+  }
+ }
+
+ function drawCoin(c){
+  const pulse=Math.abs(Math.sin(frame*0.12+c.x*0.05));
+  const rx=Math.max(3,c.r*pulse);
+  ctx.fillStyle="#ffd000";
+  ctx.beginPath();ctx.ellipse(c.x,c.y,rx,c.r,0,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="#b87d00";ctx.lineWidth=1.5;ctx.stroke();
+ }
+
+ function loop(){
+  if(!running)return;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  // سحب في السماء
+  ctx.fillStyle="rgba(255,255,255,0.85)";
+  for(const cl of clouds){
+   if(!gameOver)cl.x-=0.5*cl.s;
+   if(cl.x<-50)cl.x=canvas.width+40;
+   ctx.beginPath();
+   ctx.arc(cl.x,cl.y,12*cl.s,0,Math.PI*2);
+   ctx.arc(cl.x+12*cl.s,cl.y-4*cl.s,14*cl.s,0,Math.PI*2);
+   ctx.arc(cl.x+25*cl.s,cl.y,11*cl.s,0,Math.PI*2);
+   ctx.fill();
+  }
+
+  // خط الأرضية المزخرف
+  ctx.fillStyle="#22662e";
+  ctx.fillRect(0,GROUND_Y,canvas.width,4);
+
+  if(!gameOver){
+   frame++;
+   speed=Math.min(6.4,3.4+score*0.004);
+   if(frame%8===0){
+    score++;
+    scoreEl.textContent=String(score);
+   }
+
+   // فيزياء القفز والجاذبية
+   const prevBottom=hero.y+hero.h;
+   hero.vy+=0.55;
+   hero.y+=hero.vy;
+
+   // الهبوط على المنصات المرتفعة
+   for(const p of platforms){
+    p.x-=speed;
+    if(hero.vy>=0 && prevBottom<=p.y+4 && hero.y+hero.h>=p.y && hero.x+hero.w-4>p.x && hero.x+4<p.x+p.w){
+     hero.y=p.y-hero.h;
+     hero.vy=0;
+     hero.jumps=0;
+    }
+   }
+
+   // الهبوط على الأرض
+   if(hero.y+hero.h>=GROUND_Y){
+    hero.y=GROUND_Y-hero.h;
+    hero.vy=0;
+    hero.jumps=0;
+   }
+
+   // توليد موجات جديدة
+   const lastX=Math.max(
+    obstacles.length?obstacles[obstacles.length-1].x:0,
+    platforms.length?platforms[platforms.length-1].x+platforms[platforms.length-1].w:0
+   );
+   if(lastX<canvas.width-135)spawnWave(canvas.width+30);
+
+   // تحديث العوائق والتحقق من التصادم
+   for(let i=obstacles.length-1;i>=0;i--){
+    const o=obstacles[i];
+    o.x-=speed;
+    if(hero.x+hero.w-5>o.x+3 && hero.x+5<o.x+o.w-3 && hero.y+hero.h-3>o.y+3 && hero.y+3<o.y+o.h){
+     gameOver=true;
+     const total=score+coins*5;
+     if(total>best){best=total;localStorage.setItem("djaklil_mario_best",String(best));bestEl.textContent=best;}
+    }
+    if(o.x+o.w<-20)obstacles.splice(i,1);
+   }
+
+   // تحديث العملات وجمعها
+   for(let i=coinList.length-1;i>=0;i--){
+    const c=coinList[i];
+    c.x-=speed;
+    if(!c.taken && Math.hypot((hero.x+hero.w/2)-c.x,(hero.y+hero.h/2)-c.y)<c.r+14){
+     c.taken=true;
+     coins++;
+     score+=5;
+     coinsEl.textContent=String(coins);
+     scoreEl.textContent=String(score);
+    }
+    if(c.x<-20||c.taken)coinList.splice(i,1);
+   }
+   platforms=platforms.filter(p=>p.x+p.w>-20);
+  }
+
+  for(const p of platforms)drawPlatform(p);
+  for(const o of obstacles)o.type==="pipe"?drawPipe(o):drawEnemy(o);
+  for(const c of coinList)drawCoin(c);
+  drawHero();
+
+  if(gameOver){
+   ctx.fillStyle="rgba(6,31,26,0.84)";
+   ctx.fillRect(28,56,canvas.width-56,112);
+   ctx.strokeStyle="#e3bd68";ctx.lineWidth=2;ctx.strokeRect(28,56,canvas.width-56,112);
+   ctx.fillStyle="#ffd000";ctx.font="bold 17px Arial";ctx.textAlign="center";
+   ctx.fillText("انتهت الجولة! 💥",canvas.width/2,88);
+   ctx.fillStyle="#ffffff";ctx.font="13px Arial";
+   ctx.fillText("العملات: "+coins+" 🪙   |   النقاط: "+score,canvas.width/2,115);
+   ctx.fillStyle="#9ee8d3";ctx.font="bold 13px Arial";
+   ctx.fillText("اضغط (اقفز) للعب من جديد",canvas.width/2,146);
+  }
+
+  animId=requestAnimationFrame(loop);
+ }
+
+ window.startMarioCoinGame=function(){
+  if(running)return;
+  running=true;
+  resetGame();
+  loop();
+ };
+ window.stopMarioCoinGame=function(){
+  running=false;
+  if(animId){cancelAnimationFrame(animId);animId=null;}
+ };
+
+ if(navigator.onLine===false)window.startMarioCoinGame();
+})();
+
+// يعمل هذا الجزء حتى قبل تحميل Firebase؛ لإتاحة إعادة المحاولة عند ضعف الاتصال.
+document.getElementById("retryConnection").addEventListener("click",function(){location.reload()});
+window.addEventListener("online",function(){location.reload()});
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, getDocs, onSnapshot, addDoc, setDoc, deleteDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyDl9gBFbCLXmUwzJXiMn5eO_gR1XLG3nM4",
+ authDomain: "djaklil-phone.firebaseapp.com",
+ projectId: "djaklil-phone",
+ storageBucket: "djaklil-phone.firebasestorage.app",
+ messagingSenderId: "247824182218",
+ appId: "1:247824182218:web:781e6a9422e195f1ccfd33",
+ measurementId: "G-325DZ4K2K4"
+};
+const ADMIN_UID = "BJvStP16BIXZptQcutDlxENkov73";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const adsRef = collection(db,"ads");
+const DEFAULT_ADS = [
+ {title:"الفليكسي غير متوفر حالياً",text:"نعتذر عن الإزعاج، سنعلمكم فور عودة الخدمة.",icon:"⚠️",image:"",link:""},
+ {title:"تذكير للزبائن الكرام",text:"يرجى تسديد الديون المستحقة في أقرب وقت، وشكراً لتعاونكم.",icon:"📣",image:"",link:""},
+ {title:"تنبيه بخصوص بطاقات الشحن",text:"تابعوا الإعلانات لمعرفة آخر المستجدات حول البطاقات.",icon:"🎫",image:"",link:""}
+];
+const $ = id => document.getElementById(id);
+const offlineScreen=$("offlineScreen"),appShell=$("appShell"),networkStatus=$("networkStatus");
+let ads=DEFAULT_ADS.map((a,i)=>({...a,id:"default-"+i})),adIndex=0,rotationTimer=null,adPaused=false,pointerStartX=0,pointerStartY=0,suppressAdClick=false;
+let editingId=null,chosenImage="",imageReady=Promise.resolve(),unsubscribeAds=null,currentUser=null,checking=false;
+const adBanner=$("adBanner"),adMedia=$("adMedia"),adTitle=$("adTitle"),adText=$("adText"),adCount=$("adCount"),adDots=$("adDots");
+
+function showOffline(message){
+ offlineScreen.style.display="flex";
+ appShell.style.display="none";
+ networkStatus.textContent=message||"تحقق من اتصالك ثم أعد المحاولة.";
+ if(window.startMarioCoinGame)window.startMarioCoinGame();
+}
+function showApp(){
+ if(window.stopMarioCoinGame)window.stopMarioCoinGame();
+ offlineScreen.style.display="none";
+ appShell.style.display="block";
+}
+function withTimeout(promise,ms){return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error("timeout")),ms))])}
+async function checkInternet(){
+ if(checking)return;checking=true;$("retryConnection").disabled=true;$("retryConnection").textContent="جارٍ التحقق...";
+ networkStatus.textContent="جارٍ الاتصال بالخدمة...";
+ try{
+  if(navigator.onLine===false)throw new Error("offline");
+  await withTimeout(getDocs(query(adsRef)),12000);
+  showApp();networkStatus.textContent="";
+ }catch(e){showOffline("تعذر الاتصال أو أن الإنترنت ضعيف جداً. تحقق من الشبكة ثم أعد المحاولة.");}
+ finally{checking=false;$("retryConnection").disabled=false;$("retryConnection").textContent="إعادة المحاولة";}
+}
+$("retryConnection").addEventListener("click",checkInternet);
+window.addEventListener("online",checkInternet);
+window.addEventListener("offline",()=>showOffline("انقطع اتصال الإنترنت. أعد المحاولة بعد عودة الشبكة."));
+$("refreshButton").addEventListener("click",()=>location.reload());
+
+function renderAd(index){
+ if(!ads.length){adTitle.textContent="لا توجد إعلانات حالياً";adText.textContent="";adMedia.textContent="📢";adCount.textContent="0 / 0";adDots.replaceChildren();return}
+ adIndex=(index+ads.length)%ads.length;const ad=ads[adIndex];
+ adBanner.classList.remove("ad-changing","image-only");if(ad.image&&!ad.title&&!ad.text)adBanner.classList.add("image-only");
+ adBanner.classList.add("ad-changing");void adBanner.offsetWidth;adMedia.replaceChildren();
+ if(ad.image){const img=document.createElement("img");img.src=ad.image;img.alt="";img.onerror=()=>{adMedia.textContent=ad.icon||"📢"};adMedia.appendChild(img)}else adMedia.textContent=ad.icon||"📢";
+ adTitle.textContent=ad.title||"";adText.textContent=ad.text||"";adCount.textContent=(adIndex+1)+" / "+ads.length;
+ adDots.replaceChildren();ads.forEach((_,i)=>{const d=document.createElement("span");d.className="ad-dot"+(i===adIndex?" active":"");adDots.appendChild(d)});
+ adBanner.onclick=null;adBanner.style.cursor="default";
+ if(ad.link){adBanner.onclick=()=>{if(!suppressAdClick)window.open(ad.link,"_blank","noopener")};adBanner.style.cursor="pointer"}
+}
+function restartRotation(){if(rotationTimer)clearTimeout(rotationTimer);rotationTimer=null;if(!adPaused&&ads.length>1)rotationTimer=setTimeout(()=>{renderAd(adIndex+1);restartRotation()},9000)}
+function pauseAdRotation(){adPaused=true;if(rotationTimer)clearTimeout(rotationTimer);rotationTimer=null}
+function resumeAdRotation(){adPaused=false;restartRotation()}
+adBanner.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;pointerStartX=e.clientX;pointerStartY=e.clientY;pauseAdRotation();try{adBanner.setPointerCapture(e.pointerId)}catch(err){}});
+function finishPointer(e){if(!adPaused)return;const dx=e.clientX-pointerStartX,dy=e.clientY-pointerStartY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){suppressAdClick=true;renderAd(adIndex+(dx<0?1:-1));setTimeout(()=>suppressAdClick=false,350)}resumeAdRotation()}
+adBanner.addEventListener("pointerup",finishPointer);adBanner.addEventListener("pointercancel",resumeAdRotation);adBanner.addEventListener("lostpointercapture",()=>{if(adPaused)resumeAdRotation()});
+
+function drawAdminList(){
+ const box=$("adminAdList");box.replaceChildren();
+ ads.forEach(ad=>{
+  if(String(ad.id).startsWith("default-"))return;
+  const row=document.createElement("div");row.className="admin-item";
+  const label=document.createElement("span");label.textContent=ad.title|| (ad.image?"إعلان بصورة فقط":"إعلان بدون عنوان");
+  const edit=document.createElement("button");edit.className="admin-btn secondary";edit.textContent="تعديل";edit.onclick=()=>editAd(ad.id);
+  const del=document.createElement("button");del.className="admin-btn danger";del.textContent="حذف";del.onclick=async()=>{if(confirm("هل تريد حذف هذا الإعلان نهائياً عند جميع الزبائن؟")){try{await deleteDoc(doc(db,"ads",ad.id));}catch(e){alert("تعذر الحذف. تحقق من الاتصال وصلاحيات المدير.");}}};
+  row.append(label,edit,del);box.appendChild(row);
+ });
+}
+function clearAdForm(){editingId=null;chosenImage="";imageReady=Promise.resolve();["adTitleInput","adTextInput","adLinkInput"].forEach(id=>$(id).value="");$("adIconInput").value="📢";$("adImageInput").value="";$("imageUploadStatus").textContent="لم يتم اختيار صورة بعد.";$("imagePreview").style.display="none";$("saveAdBtn").textContent="حفظ الإعلان"}
+function editAd(id){const a=ads.find(x=>x.id===id);if(!a)return;editingId=id;$("adTitleInput").value=a.title||"";$("adTextInput").value=a.text||"";$("adIconInput").value=a.icon||"📢";$("adLinkInput").value=a.link||"";chosenImage=a.image||"";imageReady=Promise.resolve();$("adImageInput").value="";$("imageUploadStatus").textContent=chosenImage?"الصورة الحالية محفوظة. يمكنك اختيار صورة أخرى لتغييرها.":"هذا الإعلان لا يحتوي على صورة.";const p=$("imagePreview");if(chosenImage){p.src=chosenImage;p.style.display="block"}else p.style.display="none";$("saveAdBtn").textContent="حفظ التعديلات";$("adTitleInput").focus()}
+
+async function compressImage(file){
+ if(!file.type.startsWith("image/"))throw new Error("اختر ملف صورة صالحاً.");
+ const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});
+ const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=data});
+ const maxSide=900,scale=Math.min(1,maxSide/Math.max(img.width,img.height));
+ const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+ canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+ let quality=.72,result=canvas.toDataURL("image/jpeg",quality);
+ while(result.length>620000&&quality>.35){quality-=.08;result=canvas.toDataURL("image/jpeg",quality)}
+ if(result.length>700000)throw new Error("الصورة كبيرة جداً حتى بعد الضغط. اختر صورة أصغر أو أقل دقة.");
+ return result;
+}
+$("adImageInput").addEventListener("change",e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ $("imageUploadStatus").textContent="جارٍ ضغط الصورة وتجهيزها...";
+ imageReady=compressImage(f).then(data=>{chosenImage=data;$("imagePreview").src=data;$("imagePreview").style.display="block";$("imageUploadStatus").textContent="تم ضغط الصورة بنجاح. اضغط حفظ الإعلان."})
+ .catch(err=>{$("imageUploadStatus").textContent=err.message||"تعذر تجهيز الصورة.";chosenImage="";alert(err.message||"تعذر تجهيز الصورة.")});
+});
+$("saveAdBtn").onclick=async()=>{
+ if(!currentUser||currentUser.uid!==ADMIN_UID){alert("يجب تسجيل الدخول بحساب المدير أولاً.");return}
+ try{await imageReady}catch(e){alert("لم تكتمل معالجة الصورة.");return}
+ const title=$("adTitleInput").value.trim(),text=$("adTextInput").value.trim(),link=$("adLinkInput").value.trim();
+ if(!title&&!text&&!chosenImage){alert("اختر صورة أو اكتب عنواناً أو نصاً للإعلان.");return}
+ if(link&&!/^https?:\/\//i.test(link)){alert("الرابط يجب أن يبدأ بـ https:// أو http://");return}
+ const item={title,text,icon:$("adIconInput").value.trim()||"📢",image:chosenImage,link,active:true,updatedAt:serverTimestamp()};
+ try{
+  if(editingId)await setDoc(doc(db,"ads",editingId),item,{merge:true});
+  else {item.order=Date.now();await addDoc(adsRef,item)}
+  clearAdForm();alert("تم حفظ الإعلان على الإنترنت، وسيظهر لجميع الزبائن.");
+ }catch(e){console.error(e);alert("تعذر الحفظ. تحقق من اتصال الإنترنت وقواعد Firestore.")}
+};
+$("clearAdBtn").onclick=clearAdForm;
+$("closeAdminBtn").onclick=()=>$("adminPanel").classList.remove("open");
+$("cancelLoginBtn").onclick=()=>$("adminPanel").classList.remove("open");
+$("loginBtn").onclick=async()=>{
+ const email=$("adminEmail").value.trim(),password=$("adminPassword").value;
+ if(!email||!password){alert("أدخل البريد الإلكتروني وكلمة المرور.");return}
+ try{const result=await signInWithEmailAndPassword(auth,email,password);if(result.user.uid!==ADMIN_UID){await signOut(auth);alert("هذا الحساب ليس حساب المدير المصرح له.");return}}
+ catch(e){alert("تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور والإنترنت.")}
+};
+$("logoutBtn").onclick=async()=>{await signOut(auth);$("adminPanel").classList.remove("open")};
+
+let tapCount=0,tapTimer=null;
+adBanner.addEventListener("click",e=>{
+ if(suppressAdClick)return;
+ tapCount++;clearTimeout(tapTimer);tapTimer=setTimeout(()=>tapCount=0,2200);
+ if(tapCount>=4){tapCount=0;clearTimeout(tapTimer);e.preventDefault();e.stopImmediatePropagation();$("adminPanel").classList.add("open");if(currentUser&&currentUser.uid===ADMIN_UID){$("loginBox").style.display="none";$("adminTools").style.display="block";drawAdminList()}else{$("loginBox").style.display="block";$("adminTools").style.display="none"}}
+},true);
+
+onSnapshot(query(adsRef,orderBy("order","asc")),(snap)=>{
+ const remote=[];snap.forEach(d=>{const v=d.data();if(v.active!==false)remote.push({id:d.id,...v})});
+ ads=remote.length?remote:DEFAULT_ADS.map((a,i)=>({...a,id:"default-"+i}));
+ if(adIndex>=ads.length)adIndex=0;renderAd(adIndex);restartRotation();drawAdminList();
+},err=>{console.error(err);if(navigator.onLine===false)showOffline("انقطع اتصال الإنترنت.");});
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ if(user&&user.uid===ADMIN_UID){$("loginBox").style.display="none";$("adminTools").style.display="block";drawAdminList()}
+ else{$("adminTools").style.display="none";if($("adminPanel").classList.contains("open"))$("loginBox").style.display="block"}
+});
+renderAd(0);
+checkInternet();
+</script>
+</body>
+</html>
